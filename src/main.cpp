@@ -21,6 +21,9 @@
 #include <utility>
 #include <vector>
 
+#include "game.h"
+
+/*
 static const int WIDTH = 1200;
 static const int HEIGHT = 700;
 static const char *TITLE = "Conway's Game of Life";
@@ -38,7 +41,8 @@ static const sf::Font jetbrainsMonoNerd("JetBrainsMonoNerdFont-Light.ttf");
 #define INBOUNDS(i, j) (i >= 0 and i < NUM_ROWS and j >= 0 and j < NUM_COLS)
 #define COLOR_GRAY sf::Color(179, 169, 168)
 
-static sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), TITLE, sf::Style::Titlebar | sf::Style::Close);
+static sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), TITLE,
+                               sf::Style::Titlebar | sf::Style::Close);
 
 enum class CellState { ALIVE = 0, DEAD };
 
@@ -95,12 +99,12 @@ static int getAliveNeighbours(size_t i, size_t j) {
 }
 
 static void drawGenerationLabel() {
-	generation++;
-	std::string label = "generation: " + std::to_string(generation);
-	sf::Text generationLabel(jetbrainsMonoNerd, label);
-	generationLabel.setCharacterSize(16);
-	generationLabel.setPosition({20.0f, 20.0f});
-	window.draw(generationLabel);
+  generation++;
+  std::string label = "generation: " + std::to_string(generation);
+  sf::Text generationLabel(jetbrainsMonoNerd, label);
+  generationLabel.setCharacterSize(16);
+  generationLabel.setPosition({20.0f, 20.0f});
+  window.draw(generationLabel);
 }
 
 // Processes 1 generation
@@ -133,72 +137,39 @@ static void generate() {
 }
 
 static void drawGrids() {
-	// row lines
-	for (int i = 0; i < NUM_ROWS; i++) {
-		sf::RectangleShape rect({WIDTH, 1});
-		rect.setPosition({0, i * CELL_SIZE * 1.0f});
-		rect.setFillColor(COLOR_GRAY);
-		window.draw(rect);
-	}
-	// column lines
-	for (int i = 0; i < NUM_COLS; i++) {
-		sf::RectangleShape rect({1, HEIGHT});
-		rect.setPosition({i * CELL_SIZE * 1.0f, 0});
-		rect.setFillColor(COLOR_GRAY);
-		window.draw(rect);
-	}
+  // row lines
+  for (int i = 0; i < NUM_ROWS; i++) {
+    sf::RectangleShape rect({WIDTH, 1});
+    rect.setPosition({0, i * CELL_SIZE * 1.0f});
+    rect.setFillColor(COLOR_GRAY);
+    window.draw(rect);
+  }
+  // column lines
+  for (int i = 0; i < NUM_COLS; i++) {
+    sf::RectangleShape rect({1, HEIGHT});
+    rect.setPosition({i * CELL_SIZE * 1.0f, 0});
+    rect.setFillColor(COLOR_GRAY);
+    window.draw(rect);
+  }
 }
 
 static std::pair<int, int> getCellFromMouseClick(int x, int y) {
-	int i = x / CELL_SIZE;
-	int j = y / CELL_SIZE;
+  int i = x / CELL_SIZE;
+  int j = y / CELL_SIZE;
 
-	assert(INBOUNDS(j, i));
-	return {j, i};
+  assert(INBOUNDS(j, i));
+  return {j, i};
 }
-
+*/
 int main() {
-  srand(time(0));
-  initBoard();
+    GameConfig gameConfig = GameConfig()
+                            .setTitle("Conway's Game of Life")
+                            .setWidth(1200)
+                            .setHeight(700)
+                            .setBackgroundColor(sf::Color::Black)
+                            .setCellSize(20)
+                            .setCellColor(sf::Color::White);
+    Game game(gameConfig);
 
-	bool isStartingPositionChosen = false;
-
-  while (window.isOpen()) {
-    while (const std::optional event = window.pollEvent()) {
-			if (const auto *key = event->getIf<sf::Event::KeyReleased>()) {
-				if (key->scancode == sf::Keyboard::Scan::Enter) {
-					isStartingPositionChosen = true;
-				}
-			} else if (const auto *mouseClick = event->getIf<sf::Event::MouseButtonReleased>()) {
-				if (mouseClick->button == sf::Mouse::Button::Left) {
-					// get the cell coordinates from the click
-					std::pair<int, int> cellCoords = getCellFromMouseClick(mouseClick->position.x, mouseClick->position.y);
-					CellState &cell = board[cellCoords.first][cellCoords.second];
-					if (cell == CellState::ALIVE) {
-						cell = CellState::DEAD;
-					} else {
-						cell = CellState::ALIVE;
-					}
-				}
-			} else if (event->is<sf::Event::Closed>()) {
-        window.close();
-			}
-    }
-
-    window.clear(BACKGROUND_COLOR);
-
-		drawGrids();
-
-		if (!isStartingPositionChosen) {
-			drawBoard();
-			window.display();
-		} else {
-			generate();
-			drawGenerationLabel();
-			drawBoard();
-
-			window.display();
-			std::this_thread::sleep_for(std::chrono::milliseconds(GENERATION_DELAY_MS));
-		}
-  }
+    game.play();
 }
