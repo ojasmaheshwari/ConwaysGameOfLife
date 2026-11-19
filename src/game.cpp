@@ -57,11 +57,6 @@ void Game::exit()
     }
 }
 
-sf::RenderWindow& Game::getWindow()
-{
-    return m_window;
-}
-
 bool Game::isRunning() const
 {
     return m_running;
@@ -70,4 +65,19 @@ bool Game::isRunning() const
 void Game::setState(GameState *state)
 {
     m_currentState = state;
+}
+
+sf::RenderWindow& Game::getWindow()
+{
+    return m_window;
+}
+
+Board& Game::getBoard()
+{
+    return m_board;
+}
+
+const GameConfig& Game::getGameConfig() const
+{
+    return m_gameConfig;
 }

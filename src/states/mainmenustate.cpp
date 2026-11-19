@@ -3,6 +3,7 @@
 #include "../resourcemanager.h"
 #include "../utils/positioning.h"
 #include "playstate.h"
+#include "configurestate.h"
 
 #include <SFML/Graphics/Text.hpp>
 #include <iostream>
@@ -84,7 +85,7 @@ void MainMenuState::handleChoiceSelect()
     if (choice == "PLAY") {
         m_game.setState(&PlayState::getInstance(m_game));
     } else if (choice == "CONFIGURE") {
-
+        m_game.setState(&ConfigureState::getInstance(m_game));
     } else if (choice == "EXIT") {
         m_game.exit();
     } else {

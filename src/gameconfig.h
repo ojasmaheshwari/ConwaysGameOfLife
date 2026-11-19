@@ -15,6 +15,8 @@ public:
     GameConfig& setCellColor(const sf::Color &cellColorA);
     GameConfig& setBackgroundColor(const sf::Color &backgroundColorA);
 
+    GameConfig& build();
+
     unsigned int width;
     unsigned int height;
     unsigned int cellSize;

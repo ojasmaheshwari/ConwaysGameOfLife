@@ -4,11 +4,12 @@
 class Cell
 {
 public:
-    Cell();
-
     enum class State {
         ALIVE = 0, DEAD
     };
+
+    Cell();
+    Cell(State stateA);
 
     State state;
 };

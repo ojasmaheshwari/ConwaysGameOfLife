@@ -9,18 +9,7 @@
 #include <SFML/Window/Mouse.hpp>
 #include <SFML/Window/VideoMode.hpp>
 #include <SFML/Window/WindowEnums.hpp>
-#include <array>
 #include <cassert>
-#include <chrono>
-#include <cstddef>
-#include <cstdio>
-#include <cstdlib>
-#include <ctime>
-#include <string>
-#include <thread>
-#include <utility>
-#include <vector>
-
 #include "game.h"
 
 /*
@@ -168,7 +157,8 @@ int main() {
                             .setHeight(700)
                             .setBackgroundColor(sf::Color::Black)
                             .setCellSize(20)
-                            .setCellColor(sf::Color::White);
+                            .setCellColor(sf::Color::White)
+                            .build();
     Game game(gameConfig);
 
     game.play();

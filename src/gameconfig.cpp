@@ -35,3 +35,10 @@ GameConfig& GameConfig::setBackgroundColor(const sf::Color &backgroundColorA)
     backgroundColor = backgroundColorA;
     return *this;
 }
+
+GameConfig& GameConfig::build()
+{
+    numRows = height / cellSize;
+    numCols = width / cellSize;
+    return *this;
+}

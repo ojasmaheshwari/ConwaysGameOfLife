@@ -13,12 +13,19 @@ public:
     void update() override;
     void draw() override;
 
+    void drawGrids();
+    void drawBoard();
+    void generate();
+    int getAliveNeighbours(size_t i, size_t j) const;
+
 private:
 
     PlayState(Game &game);
 
     // Resources
     Game &m_game;
+    int m_dxs[8][2] = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1},
+                        {0, 1},   {1, -1}, {1, 0},  {1, 1}};
 };
 
 #endif // PLAYSTATE_H

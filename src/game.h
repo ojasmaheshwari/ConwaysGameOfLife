@@ -19,6 +19,8 @@ public:
 
     // Getters
     sf::RenderWindow& getWindow();
+    Board& getBoard();
+    const GameConfig& getGameConfig() const;
 
     bool isRunning() const;
 

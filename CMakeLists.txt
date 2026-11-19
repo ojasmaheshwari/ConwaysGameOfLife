@@ -20,6 +20,7 @@ add_executable(${PROJECT_NAME}
 	src/resourcemanager.h src/resourcemanager.cpp
 	src/utils/positioning.h src/utils/positioning.cpp
 	src/optionchooser.h
+	src/states/configurestate.h src/states/configurestate.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} SFML::Graphics SFML::Audio SFML::Window SFML::System)
