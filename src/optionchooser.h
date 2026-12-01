@@ -56,7 +56,7 @@ public:
 
     std::string getCurrentChoice()
     {
-        std::string text = m_options[m_currentIdx].getString();
+        std::string text = m_options[m_currentIdx].getString().toAnsiString();
         if (text.starts_with("> ")) {
             return text.substr(2);
         } else {

@@ -11,6 +11,7 @@ class Game
 {
 public:
     Game(const GameConfig &gameConfig);
+    ~Game();
 
     void play();
     void exit();
@@ -31,6 +32,7 @@ private:
 
     Board m_board;
     const GameConfig &m_gameConfig;
+    sf::Clock m_deltaClock;
 
     bool m_running;
 

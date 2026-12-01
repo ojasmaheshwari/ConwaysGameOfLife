@@ -68,14 +68,11 @@ void MainMenuState::update()
 void MainMenuState::draw()
 {
     sf::RenderWindow &window = m_game.getWindow();
-    window.clear(sf::Color::Black);
 
     window.draw(m_title);
     for (const auto &option : m_options) {
         window.draw(option);
     }
-
-    window.display();
 }
 
 void MainMenuState::handleChoiceSelect()

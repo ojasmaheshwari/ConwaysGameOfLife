@@ -58,13 +58,9 @@ void ConfigureState::draw()
     const GameConfig &config = m_game.getGameConfig();
     sf::RenderWindow &window = m_game.getWindow();
 
-    window.clear();
-
     window.draw(m_title);
     window.draw(m_subtitle);
     board.draw(m_game.getWindow(), config);
-
-    window.display();
 }
 
 void ConfigureState::toggleCell()

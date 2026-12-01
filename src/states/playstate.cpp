@@ -45,12 +45,9 @@ void PlayState::draw()
 {
     sf::RenderWindow &window = m_game.getWindow();
 
-    window.clear(sf::Color::Black);
-
     Board& board = m_game.getBoard();
     board.draw(window, m_game.getGameConfig());
 
-    window.display();
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
 }
 
