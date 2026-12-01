@@ -7,7 +7,7 @@
 #include "imgui.h"
 #include "imgui-SFML.h"
 
-Game::Game(const GameConfig &gameConfig)
+Game::Game(GameConfig &gameConfig)
 :   m_gameConfig(gameConfig),
     m_board{gameConfig.numRows, gameConfig.numCols},
     m_window(
@@ -65,10 +65,6 @@ void Game::draw()
 
     m_currentState->draw();
 
-    ImGui::Begin("Hello, world!");
-    ImGui::Button("Look at this pretty button");
-    ImGui::End();
-
     ImGui::SFML::Render(m_window);
 
     m_window.display();
@@ -103,6 +99,11 @@ Board& Game::getBoard()
 }
 
 const GameConfig& Game::getGameConfig() const
+{
+    return m_gameConfig;
+}
+
+GameConfig& Game::getGameConfigMutable()
 {
     return m_gameConfig;
 }

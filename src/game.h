@@ -10,7 +10,7 @@
 class Game
 {
 public:
-    Game(const GameConfig &gameConfig);
+    Game(GameConfig &gameConfig);
     ~Game();
 
     void play();
@@ -22,6 +22,7 @@ public:
     sf::RenderWindow& getWindow();
     Board& getBoard();
     const GameConfig& getGameConfig() const;
+    GameConfig& getGameConfigMutable();
 
     bool isRunning() const;
 
@@ -31,7 +32,7 @@ private:
     void draw();
 
     Board m_board;
-    const GameConfig &m_gameConfig;
+    GameConfig &m_gameConfig;
     sf::Clock m_deltaClock;
 
     bool m_running;

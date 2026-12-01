@@ -3,6 +3,8 @@
 
 #include "gamestate.h"
 
+#include <SFML/System/Clock.hpp>
+
 class PlayState : public GameState
 {
 public:
@@ -26,6 +28,7 @@ private:
     Game &m_game;
     int m_dxs[8][2] = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1},
                         {0, 1},   {1, -1}, {1, 0},  {1, 1}};
+    sf::Clock m_deltaClock;
 };
 
 #endif // PLAYSTATE_H

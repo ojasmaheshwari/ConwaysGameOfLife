@@ -14,6 +14,7 @@ public:
     GameConfig& setTitle(const char *titleA);
     GameConfig& setCellColor(const sf::Color &cellColorA);
     GameConfig& setBackgroundColor(const sf::Color &backgroundColorA);
+    GameConfig& setSpeed(const float speedA);
 
     GameConfig& build();
 
@@ -25,6 +26,7 @@ public:
     const char* title;
     sf::Color cellColor;
     sf::Color backgroundColor;
+    float speed;
 };
 
 #endif // GAMECONFIG_H

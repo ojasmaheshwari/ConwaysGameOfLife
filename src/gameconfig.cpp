@@ -1,4 +1,5 @@
 #include "gameconfig.h"
+#include <assert.h>
 
 GameConfig& GameConfig::setWidth(const unsigned int widthA)
 {
@@ -33,6 +34,13 @@ GameConfig& GameConfig::setCellColor(const sf::Color &cellColorA)
 GameConfig& GameConfig::setBackgroundColor(const sf::Color &backgroundColorA)
 {
     backgroundColor = backgroundColorA;
+    return *this;
+}
+
+GameConfig& GameConfig::setSpeed(const float speedA)
+{
+    assert(speedA >= 0.1 && speedA <= 1);
+    speed = speedA;
     return *this;
 }
 

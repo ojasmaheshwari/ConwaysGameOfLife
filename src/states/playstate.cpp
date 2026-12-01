@@ -1,8 +1,10 @@
 #include "playstate.h"
 #include "../game.h"
-#include <thread>
 
 #include <SFML/Graphics/RectangleShape.hpp>
+
+#include "imgui.h"
+#include "imgui-SFML.h"
 
 PlayState::PlayState(Game &game)
     :   m_game(game)
@@ -38,7 +40,12 @@ PlayState& PlayState::getInstance(Game &game)
 void PlayState::handleInput(const std::optional<sf::Event> &event) {}
 
 void PlayState::update() {
-    generate();
+    sf::Time elapsedTime = m_deltaClock.getElapsedTime();
+    int delay = (1.5 / m_game.getGameConfig().speed) * 100;
+    if (elapsedTime > std::chrono::milliseconds(delay)) {
+        generate();
+        m_deltaClock.restart();
+    }
 }
 
 void PlayState::draw()
@@ -46,9 +53,12 @@ void PlayState::draw()
     sf::RenderWindow &window = m_game.getWindow();
 
     Board& board = m_game.getBoard();
-    board.draw(window, m_game.getGameConfig());
+    GameConfig& config = m_game.getGameConfigMutable();
+    board.draw(window, config);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    ImGui::Begin("Settings");
+    ImGui::SliderFloat("Speed", &config.speed, 0.1, 1.0, "%.1f");
+    ImGui::End();
 }
 
 int PlayState::getAliveNeighbours(size_t i, size_t j) const

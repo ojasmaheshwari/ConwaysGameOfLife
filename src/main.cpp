@@ -11,6 +11,7 @@ int main() {
                             .setBackgroundColor(sf::Color::Black)
                             .setCellSize(20)
                             .setCellColor(sf::Color::White)
+                            .setSpeed(0.5)
                             .build();
     Game game(gameConfig);
 
